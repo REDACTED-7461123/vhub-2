@@ -1,0 +1,42 @@
+# Alternative to compose.yaml for an existing host mount (SMB/NFS/local disk).
+# Use this file by itself; see README for the required first-run admin command.
+name: vhub
+services:
+  vhub:
+    image: vhub:1.1.0
+    build: .
+    pull_policy: never
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${VHUB_BIND_IP:-127.0.0.1}:${VHUB_PORT:-12645}:12645"
+    environment:
+      MEDIA_DIR: /media
+      DATA_DIR: /data
+      VHUB_SECURE_COOKIE: ${VHUB_SECURE_COOKIE:-0}
+      SCAN_INTERVAL: ${SCAN_INTERVAL:-900}
+      CACHE_GB: ${CACHE_GB:-20}
+      FFMPEG_THREADS: ${FFMPEG_THREADS:-2}
+    volumes:
+      - type: bind
+        source: ${MEDIA_PATH:?Set MEDIA_PATH to the mounted video directory}
+        target: /media
+        read_only: true
+        bind:
+          create_host_path: false
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    stop_grace_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  data:
+    name: vhub_data

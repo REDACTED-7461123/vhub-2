@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111514">
+  <meta name="description" content="Your videos. Your network. A private local video library.">
+  <title>VHub · Your local library</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/tags.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to library</a>
+  <aside class="sidebar" aria-label="Library navigation">
+    <a class="brand" href="/" aria-label="VHub home"><span class="brand-mark">▶</span>VHub<span class="brand-dot">.</span></a>
+    <div class="eyebrow nav-caption">YOUR SPACE</div>
+    <nav id="navigation">
+      <button class="nav-item active" data-view="all"><span class="nav-symbol">▦</span>All videos<span id="nav-count" class="counter">0</span></button>
+      <button class="nav-item" data-view="continue"><span class="nav-symbol">◷</span>Continue watching</button>
+      <button class="nav-item" data-view="history"><span class="nav-symbol">↺</span>Watch history</button>
+      <button class="nav-item" data-view="favorites"><span class="nav-symbol">♡</span>Favorites</button>
+    </nav>
+    <div class="sidebar-rule"></div>
+    <div class="folder-header"><span class="eyebrow">COLLECTIONS</span><span id="folder-count">0</span></div>
+    <div id="folder-nav" class="folder-nav"></div>
+    <div class="sidebar-bottom">
+      <div class="server-card"><div class="server-heading"><span class="status-dot"></span>LOCAL LIBRARY</div><div id="server-detail">Connecting to your server</div><div class="server-line"><span>Private by design</span><span>↗</span></div></div>
+      <button class="settings-link" id="settings-open"><span>⚙</span>Library settings</button>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="breadcrumb">Your space <span>/</span> <strong id="breadcrumb">All videos</strong></div>
+      <form class="search" id="search-form" role="search"><span aria-hidden="true">⌕</span><input id="search" aria-label="Search videos" placeholder="Search your library" autocomplete="off"><kbd>/</kbd></form>
+      <div class="local-badge"><span class="status-dot"></span>ON YOUR NETWORK</div>
+    </header>
+    <main id="main">
+      <section class="intro">
+        <div><div class="eyebrow green">NO BUFFERING FROM THE OUTSIDE WORLD</div><h1 id="page-title">A little less online.<br>A lot more to watch.</h1><p id="page-description">Everything you saved, all in one place. Make yourself at home.</p></div>
+        <div class="intro-stats"><strong id="total-videos">0</strong><span>videos in your library</span><div><span id="total-size">0 B</span><span class="stat-divider">/</span><span id="total-hours">0 hours</span></div></div>
+      </section>
+      <div id="scan-banner" class="scan-banner" hidden role="status"></div>
+      <section id="continue-section" class="continue-section" hidden aria-labelledby="continue-title">
+        <div class="section-heading"><h2 id="continue-title">Pick up where you left off<span class="small-arrow">↗</span></h2><button class="text-button" id="see-continue">View all</button></div>
+        <div id="continue-grid" class="continue-grid"></div>
+      </section>
+      <section class="library-section" aria-labelledby="grid-title">
+        <div class="section-heading library-heading"><div class="title-count"><h2 id="grid-title">Explore your library</h2><span id="result-count">0 videos</span></div><div class="library-actions"><button id="shuffle" class="secondary-button" title="Shuffle the matching videos">⤨ Shuffle</button><label class="sort-label">Sort by <select id="sort" aria-label="Sort videos"><option value="new">Recently added</option><option value="name">Name A–Z</option><option value="duration">Longest first</option><option value="old">Oldest added</option><option value="watched" hidden>Last watched</option><option value="shuffle" hidden>Shuffled</option></select></label></div></div>
+        <div id="filter-chips" class="filter-chips" aria-label="Filter by collection"></div>
+        <div class="tag-heading"><span><span class="eyebrow">CUSTOM TAGS</span> <span class="tag-hint">· Match all selected</span></span><button id="manage-tags" class="text-button">Manage tags</button></div>
+        <div id="tag-filters" class="filter-chips" role="group" aria-label="Filter by all selected tags"></div>
+        <div id="video-grid" class="video-grid" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state" hidden><span class="empty-icon">▷</span><h2 id="empty-title">Your next watch starts here</h2><p id="empty-description">Connect your video folder, then scan the library.<br>New videos will appear automatically.</p><button id="empty-scan" class="primary-button">Scan library <span>↻</span></button></div>
+        <div id="load-row" class="load-row" hidden><button class="secondary-button" id="load-more">Load more videos</button></div>
+      </section>
+      <footer><span>VHub <span class="muted">/</span> A home for your videos.</span><span>Stored locally. Streamed locally.</span></footer>
+    </main>
+  </div>
+  <dialog id="player-dialog" class="player-dialog" aria-labelledby="player-title">
+    <div class="player-top"><span class="eyebrow">NOW PLAYING</span><button class="icon-button" id="player-close" aria-label="Close player">✕</button></div>
+    <video id="player" controls playsinline preload="metadata"></video>
+    <div class="player-body"><div class="player-title-row"><div><h2 id="player-title"></h2><p id="player-meta"></p></div><button id="player-favorite" class="secondary-button">♡ Favorite</button></div>
+      <button id="player-tags" class="text-button">Edit video tags</button>
+      <div id="player-notice" class="notice" hidden role="status"></div>
+      <div class="playback-row"><label>Playback <select id="playback-mode"><option value="original">Original file</option><option value="compatible">Compatible copy</option></select></label><button id="convert-button" class="secondary-button">Create compatible copy</button><span id="convert-status" role="status"></span></div>
+      <p class="player-help">If you get a black screen or no sound, create a compatible copy. It stays on this server and is ready to watch when conversion finishes.</p>
+      <div id="next-row" class="next-row" hidden><div><span class="eyebrow">NEXT IN THIS COLLECTION</span><strong id="next-title"></strong></div><button id="play-next" class="secondary-button">Play next →</button></div>
+    </div>
+  </dialog>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title"><div class="settings-heading"><h2 id="settings-title">Library settings</h2><button class="icon-button" id="settings-close" aria-label="Close settings">✕</button></div><p class="muted">Your videos stay on the NAS. Previews and compatible copies live on this server.</p><div class="setting-row"><div><strong>Refresh the library</strong><p>Automatic scans run every 15 minutes by default.</p></div><button id="scan-button" class="secondary-button">Scan now</button></div><div class="setting-row"><div><strong>Compatible copies</strong><p id="cache-usage">Loading storage usage…</p></div><button id="clear-cache" class="secondary-button">Clear cache</button></div><div id="queue-list" class="queue-list"></div><div class="setting-row"><div><strong>Watch history</strong><p>Clear watched videos and resume positions on all devices. Favorites and tags stay.</p></div><button id="clear-history" class="text-button danger">Clear history</button></div>
+    <div class="setting-row"><div><strong>Favorites</strong><p>Remove all saved hearts without changing watch history.</p></div><button id="clear-favorites" class="text-button danger">Clear favorites</button></div>
+    <div id="legacy-row" class="setting-row" hidden><div><strong>Previous browser data</strong><p>Import this browser’s old favorites and progress for videos already indexed. Existing server records stay unchanged.</p></div><button id="import-browser" class="secondary-button">Import</button></div>
+    <div class="setting-row"><div><strong>Signed in as admin</strong><p>This session is private to your browser.</p></div><button id="logout" class="secondary-button">Sign out</button></div></dialog>
+  <dialog id="tag-dialog" class="settings-dialog" aria-labelledby="tag-title">
+    <div class="settings-heading"><h2 id="tag-title">Manage tags</h2><button id="tag-close" class="icon-button" aria-label="Close tags">✕</button></div>
+    <p id="tag-context" class="muted"></p>
+    <form id="tag-create" class="tag-form"><label class="eyebrow" for="tag-name">NEW TAG</label><input id="tag-name" class="text-field" maxlength="64" required placeholder="e.g. Thriller"><button class="primary-button">Create</button></form>
+    <div id="tag-list"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
